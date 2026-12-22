@@ -1,0 +1,153 @@
+						%Relationship
+
+%Relationship
+
+fatherof(rasel,halima).
+fatherof(rasel,sumon).
+motherof(kutub,halima).
+motherof(rikta,fahima).
+motherof(sabina,fahima).
+
+%Gender
+male(rasel).
+male(kutub).
+female(fahima).
+female(halima).
+
+
+						%Likes to Play
+%Facts	
+					
+likes(sakib,cricket).
+likes(sakib,football).
+likes(sakib,volleyball).
+likes(riad,football).
+likes(riad,volleyball).
+likes(sabbir,flower).
+likes(sabbir,custard).
+likes(sabbir,fruits).
+
+%Rules
+
+likes(sabbir,X):-
+    likes(X,football).
+
+likes(sakib,Y):-
+    likes(sabbir,Y).
+
+
+					%Population_Density Calculation
+
+% Facts
+population(china,1000000000).
+population(india,9000000000).
+population(usa,8000000000).
+population(bangladesh,1900000000).
+
+%Area
+area(china,10000).
+area(india,6000).
+area(usa,4000).
+area(bangladesh,10000).
+
+% Density Calculation
+density(Country,D):-
+    population(Country,P),
+    area(Country,A),
+
+    D is (P / A).
+
+
+					%Reigm
+reigms(khalid,1900,1950).
+reigms(mohammad,1951,1970).
+reigms(labib,1971,1985).
+reigms(yakub,1986,2010).
+
+rulling_period(Name,X):-
+    reigms(Name,S,E),
+    X is (E-S).
+
+
+
+					%Family_Tree
+%male
+male(abid).
+male(sakib).
+male(prince).
+male(sopon).
+
+%female
+female(riya).
+female(ripa).
+female(suma).
+
+% parent(Parent, Child)
+parent(prince, sakib).
+parent(prince, ripa).
+parent(abid, prince).
+parent(abid, riya).
+parent(riya, sopon).
+parent(riya, suma).
+
+%Siblings
+siblings(A, B) :-
+    parent(P, A),
+    parent(P, B),
+    A \== B.
+
+% brothers(X, Y): X is the brother of Y
+brothers(X, Y) :-
+    male(X),
+    parent(P, X),
+    parent(P, Y),
+    X \== Y.
+
+% sisters(X, Y): X is the sister of Y
+sisters(X, Y) :-
+    female(X),
+    parent(P, X),
+    parent(P, Y),
+    X \== Y.
+
+% grandfather(X, Y): X is the grandfather of Y
+grandfather(X, Y) :-
+    male(X),
+    parent(X, Z),
+    parent(Z, Y).
+
+% grandmother(X, Y): X is the grandmother of Y
+grandmother(X, Y) :-
+    female(X),
+    parent(X, Z),
+    parent(Z, Y).
+
+
+
+						% Another Family Tree
+% Man
+man(rashid).
+man(tamim).
+man(rishab).
+
+% Woman
+woman(champa).
+
+% Facts
+brother(rashid,tamim).
+brother(rashid,rishab).
+sister(champa,rishab).
+sister(champa,tamim).
+
+% Rule
+brother(X,Y):-
+    man(X),
+    brother(Z,X),
+    brother(Z,Y),
+    X \== Y.
+sister(X,Y):-
+    woman(X),
+    sister(Z,X),
+    sister(Z,Y),
+    X \== Y.
+				
